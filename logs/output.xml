@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.14.0 on win32)" generated="2025-11-13T18:01:50.548191" rpa="false" schemaversion="5">
+<suite id="s1" name="Tasks" source="C:\QAx\projects\markx-robot\test\tasks.robot">
+<test id="s1-t1" name="Deve poder concluir uma tarefa" line="31">
+<kw name="Start session" owner="base" type="SETUP">
+<kw name="Open Application" owner="AppiumLibrary">
+<arg>http://localhost:4723</arg>
+<arg>platformName=Android</arg>
+<arg>deviceName=Android Emulator</arg>
+<arg>automationName=UIAutomator2</arg>
+<arg>app=C:\\QAx\\projects\\markx-robot\\apps\\markx.apk</arg>
+<arg>udid=emulator-5554</arg>
+<arg>autoGrantPermissions=true</arg>
+<doc>Opens a new application to the given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://appium.io/docs/en/2.19/guides/caps/
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | No     | alias             |</doc>
+<status status="PASS" start="2025-11-13T18:01:51.150794" elapsed="10.988027"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="AppiumLibrary">
+<arg>Endereço IP da Api</arg>
+<arg>10</arg>
+<doc>Waits until the ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-13T18:02:02.139011" elapsed="2.121464"/>
+</kw>
+<status status="PASS" start="2025-11-13T18:01:51.150271" elapsed="13.110349"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-11-13T18:02:04.261133" level="INFO">${task} = ['Estudar', 'Xpath']</msg>
+<var>${task}</var>
+<arg>Estudar</arg>
+<arg>Xpath</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-11-13T18:02:04.260921" elapsed="0.000251"/>
+</kw>
+<kw name="Remove task from database" owner="mongo">
+<msg time="2025-11-13T18:02:04.512406" level="FAIL">TypeError: can only concatenate str (not "list") to str</msg>
+<arg>${task}</arg>
+<status status="FAIL" start="2025-11-13T18:02:04.261418" elapsed="0.251493">TypeError: can only concatenate str (not "list") to str</status>
+</kw>
+<kw name="Do login" owner="login">
+<status status="NOT RUN" start="2025-11-13T18:02:04.513295" elapsed="0.000036"/>
+</kw>
+<kw name="Criando uma nova tarefa" owner="tasks">
+<arg>${task}</arg>
+<status status="NOT RUN" start="2025-11-13T18:02:04.513607" elapsed="0.000027"/>
+</kw>
+<kw name="Shoud have task" owner="tasks">
+<arg>${task}</arg>
+<status status="NOT RUN" start="2025-11-13T18:02:04.513881" elapsed="0.000026"/>
+</kw>
+<kw name="Finish task" owner="tasks">
+<arg>${task}</arg>
+<status status="NOT RUN" start="2025-11-13T18:02:04.514164" elapsed="0.000025"/>
+</kw>
+<kw name="Task should be done" owner="tasks">
+<arg>${task}</arg>
+<status status="NOT RUN" start="2025-11-13T18:02:04.514430" elapsed="0.000024"/>
+</kw>
+<kw name="Finish session" owner="base" type="TEARDOWN">
+<kw name="Close Application" owner="AppiumLibrary">
+<doc>Closes the current application and the webdriver session.</doc>
+<status status="PASS" start="2025-11-13T18:02:04.515066" elapsed="2.574219"/>
+</kw>
+<status status="PASS" start="2025-11-13T18:02:04.514813" elapsed="2.574562"/>
+</kw>
+<tag>done</tag>
+<status status="FAIL" start="2025-11-13T18:01:51.149522" elapsed="15.940161">TypeError: can only concatenate str (not "list") to str</status>
+</test>
+<doc>Suite de testes do cadastro de tarefas</doc>
+<status status="FAIL" start="2025-11-13T18:01:50.549411" elapsed="16.541037"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="1" skip="0">done</stat>
+</tag>
+<suite>
+<stat name="Tasks" id="s1" pass="0" fail="1" skip="0">Tasks</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
