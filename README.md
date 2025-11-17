@@ -25,7 +25,7 @@ Antes de começar, você vai precisar ter instalado em sua máquina:
 
 1. **Clone o repositório:**
    ```bash
-   git clone <URL_DO_SEU_REPOSITORIO>
+   git clone https://github.com/AndrezzaDias/markx-robot
    cd markx-robot
    ```
 
